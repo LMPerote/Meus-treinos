@@ -4,7 +4,7 @@ const items = [
   { to: '/', label: 'Início', icon: HomeIcon },
   { to: '/exercicios', label: 'Exercícios', icon: DumbbellIcon },
   { to: '/treinos', label: 'Treinos', icon: ListIcon },
-  { to: '/historico', label: 'Histórico', icon: HistoryIcon },
+  { to: '/historico', label: 'Progresso', icon: HistoryIcon },
 ]
 
 export default function BottomNav() {
