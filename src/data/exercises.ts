@@ -59,7 +59,7 @@ export const EXERCISES: Exercise[] = [
   f('Pulldown com corda', 'polia', ['costas', 'biceps']),
   f('Levantamento terra com barra', 'barra', ['costas', 'lombar', 'gluteos', 'posterior-coxa', 'corpo-todo']),
   f('Levantamento terra romeno com barra', 'barra', ['posterior-coxa', 'gluteos', 'lombar']),
-  f('Levantamento terra sumô com barra', 'barra', ['costas', 'gluteos', 'quadriceps', 'posterior-coxa']),
+  f('Levantamento terra sumô com barra', 'barra', ['costas', 'gluteos', 'quadriceps', 'posterior-coxa', 'adutores']),
   f('Hiperextensão lombar (banco romano)', 'livre', ['lombar', 'gluteos', 'posterior-coxa']),
   f('Face pull na polia', 'polia', ['costas', 'ombro']),
   f('Superman no solo', 'livre', ['lombar', 'gluteos']),
@@ -119,7 +119,7 @@ export const EXERCISES: Exercise[] = [
   f('Agachamento livre com barra', 'barra', ['quadriceps', 'gluteos']),
   f('Agachamento frontal com barra', 'barra', ['quadriceps']),
   f('Agachamento no Smith', 'smith', ['quadriceps', 'gluteos']),
-  f('Agachamento sumô com halter', 'halteres', ['quadriceps', 'gluteos']),
+  f('Agachamento sumô com halter', 'halteres', ['quadriceps', 'gluteos', 'adutores']),
   f('Agachamento goblet com halter/kettlebell', 'halteres', ['quadriceps', 'gluteos']),
   f('Agachamento búlgaro com halteres', 'halteres', ['quadriceps', 'gluteos']),
   f('Leg press 45°', 'maquina', ['quadriceps', 'gluteos']),
@@ -146,12 +146,18 @@ export const EXERCISES: Exercise[] = [
   f('Elevação pélvica (hip thrust) com barra', 'barra', ['gluteos', 'posterior-coxa']),
   f('Elevação pélvica na máquina', 'maquina', ['gluteos']),
   f('Cadeira abdutora', 'maquina', ['gluteos']),
-  f('Cadeira adutora', 'maquina', ['gluteos', 'quadriceps']),
   f('Coice de glúteo na polia', 'polia', ['gluteos']),
   f('Coice de glúteo no solo (peso corporal)', 'livre', ['gluteos']),
   f('Abdução de quadril em pé na polia', 'polia', ['gluteos']),
   f('Glúteo em quatro apoios (four-point kickback)', 'livre', ['gluteos']),
   f('Ponte de glúteo no solo', 'livre', ['gluteos', 'posterior-coxa']),
+
+  // ---------- ADUTORES ----------
+  f('Cadeira adutora', 'maquina', ['adutores']),
+  f('Adução de quadril na polia (cabo)', 'polia', ['adutores']),
+  f('Adutor deitado com halter entre as pernas', 'halteres', ['adutores']),
+  f('Adutor em pé no cabo cruzado', 'polia', ['adutores']),
+  f('Prancha lateral com adução de perna (peso corporal)', 'livre', ['adutores', 'abdomen']),
 
   // ---------- PANTURRILHA ----------
   f('Panturrilha em pé na máquina', 'maquina', ['panturrilha']),

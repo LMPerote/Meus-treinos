@@ -12,14 +12,14 @@ export default function App() {
 
   if (!ready) {
     return (
-      <div className="flex h-dvh items-center justify-center bg-slate-950 text-slate-400">
+      <div className="flex h-dvh items-center justify-center bg-white text-slate-500 dark:bg-slate-950 dark:text-slate-400">
         Carregando...
       </div>
     )
   }
 
   return (
-    <div className="flex h-dvh flex-col bg-slate-950 text-slate-100">
+    <div className="flex h-dvh flex-col bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <main className="flex-1 overflow-y-auto pb-20">
         <Outlet />
       </main>

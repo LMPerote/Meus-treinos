@@ -29,10 +29,10 @@ export default function Workouts() {
         {templates && templates.length > 0 ? (
           <ul className="space-y-2">
             {templates.map((t) => (
-              <li key={t.id} className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-3">
+              <li key={t.id} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
                 <div className="mb-2 flex items-start justify-between">
                   <div>
-                    <div className="font-medium">{t.name}</div>
+                    <div className="font-medium text-slate-900 dark:text-slate-100">{t.name}</div>
                     <div className="text-xs text-slate-500">{t.items.length} exercícios</div>
                   </div>
                 </div>
@@ -45,13 +45,13 @@ export default function Workouts() {
                   </Link>
                   <Link
                     to={`/treinos/${t.id}/editar`}
-                    className="rounded-lg border border-slate-700 px-4 py-2 text-center text-sm text-slate-300"
+                    className="rounded-lg border border-slate-300 px-4 py-2 text-center text-sm text-slate-700 dark:border-slate-700 dark:text-slate-300"
                   >
                     Editar
                   </Link>
                   <button
                     onClick={() => remove(t.id)}
-                    className="rounded-lg border border-slate-700 px-3 py-2 text-sm text-red-400"
+                    className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-red-600 dark:border-slate-700 dark:text-red-400"
                   >
                     Excluir
                   </button>
@@ -60,7 +60,7 @@ export default function Workouts() {
             ))}
           </ul>
         ) : (
-          <p className="rounded-xl border border-dashed border-slate-800 px-4 py-10 text-center text-sm text-slate-500">
+          <p className="rounded-xl border border-dashed border-slate-200 px-4 py-10 text-center text-sm text-slate-500 dark:border-slate-800">
             Nenhum treino criado ainda.
             <br />
             Toque em "+ Novo" para montar seu primeiro treino.

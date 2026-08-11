@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import { db } from '../db'
+import ThemeToggle from '../components/ThemeToggle'
 
 function formatDate(ts: number) {
   return new Date(ts).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })
@@ -16,8 +17,13 @@ export default function Home() {
 
   return (
     <div className="px-4 py-5">
-      <p className="text-sm text-slate-500">Bem-vindo de volta</p>
-      <h1 className="mb-5 text-2xl font-bold">Meus Treinos</h1>
+      <div className="mb-5 flex items-start justify-between">
+        <div>
+          <p className="text-sm text-slate-500">Bem-vindo de volta</p>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Meus Treinos</h1>
+        </div>
+        <ThemeToggle />
+      </div>
 
       <div className="mb-6 grid grid-cols-2 gap-3">
         <Link
@@ -29,24 +35,24 @@ export default function Home() {
         </Link>
         <Link
           to="/treinos/novo"
-          className="rounded-2xl border border-slate-800 bg-slate-900 px-4 py-4 active:scale-[0.98]"
+          className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 active:scale-[0.98] dark:border-slate-800 dark:bg-slate-900"
         >
-          <div className="text-sm font-medium text-slate-400">Criar</div>
-          <div className="text-lg font-bold">Novo treino</div>
+          <div className="text-sm font-medium text-slate-500 dark:text-slate-400">Criar</div>
+          <div className="text-lg font-bold text-slate-900 dark:text-slate-100">Novo treino</div>
         </Link>
       </div>
 
       <div className="mb-6 flex justify-between text-sm text-slate-500">
         <span>{sessionCount ?? 0} treinos registrados</span>
-        <Link to="/historico" className="text-cyan-400">
+        <Link to="/historico" className="text-cyan-600 dark:text-cyan-400">
           ver histórico
         </Link>
       </div>
 
       <section className="mb-6">
         <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-slate-300">Meus modelos de treino</h2>
-          <Link to="/treinos" className="text-xs text-cyan-400">
+          <h2 className="text-sm font-semibold text-slate-700 dark:text-slate-300">Meus modelos de treino</h2>
+          <Link to="/treinos" className="text-xs text-cyan-600 dark:text-cyan-400">
             ver todos
           </Link>
         </div>
@@ -56,36 +62,36 @@ export default function Home() {
               <li key={t.id}>
                 <Link
                   to={`/treinos/${t.id}/iniciar`}
-                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 active:bg-slate-800"
+                  className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 active:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:active:bg-slate-800"
                 >
                   <div>
-                    <div className="font-medium">{t.name}</div>
+                    <div className="font-medium text-slate-900 dark:text-slate-100">{t.name}</div>
                     <div className="text-xs text-slate-500">{t.items.length} exercícios</div>
                   </div>
-                  <span className="text-cyan-400 text-sm">Iniciar</span>
+                  <span className="text-sm text-cyan-600 dark:text-cyan-400">Iniciar</span>
                 </Link>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="rounded-xl border border-dashed border-slate-800 px-4 py-6 text-center text-sm text-slate-500">
+          <p className="rounded-xl border border-dashed border-slate-200 px-4 py-6 text-center text-sm text-slate-500 dark:border-slate-800">
             Você ainda não criou nenhum treino. Toque em "Novo treino" para montar o seu.
           </p>
         )}
       </section>
 
       <section>
-        <h2 className="mb-2 text-sm font-semibold text-slate-300">Últimos treinos registrados</h2>
+        <h2 className="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-300">Últimos treinos registrados</h2>
         {recentSessions && recentSessions.length > 0 ? (
           <ul className="space-y-2">
             {recentSessions.map((s) => (
               <li key={s.id}>
                 <Link
                   to={`/historico/${s.id}`}
-                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 active:bg-slate-800"
+                  className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 active:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:active:bg-slate-800"
                 >
                   <div>
-                    <div className="font-medium">{s.templateName}</div>
+                    <div className="font-medium text-slate-900 dark:text-slate-100">{s.templateName}</div>
                     <div className="text-xs text-slate-500">{s.entries.length} exercícios</div>
                   </div>
                   <span className="text-xs text-slate-500">{formatDate(s.date)}</span>
@@ -94,7 +100,7 @@ export default function Home() {
             ))}
           </ul>
         ) : (
-          <p className="rounded-xl border border-dashed border-slate-800 px-4 py-6 text-center text-sm text-slate-500">
+          <p className="rounded-xl border border-dashed border-slate-200 px-4 py-6 text-center text-sm text-slate-500 dark:border-slate-800">
             Nenhum treino registrado ainda.
           </p>
         )}

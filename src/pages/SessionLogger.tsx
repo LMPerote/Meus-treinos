@@ -131,7 +131,7 @@ export default function SessionLogger() {
       <Header title={templateName || 'Registrar treino'} subtitle="Sessão em andamento" back />
       <div className="px-4 py-4">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-slate-300">Exercícios</h2>
+          <h2 className="text-sm font-semibold text-slate-700 dark:text-slate-300">Exercícios</h2>
           <button
             onClick={() => setPickerOpen(true)}
             className="rounded-full bg-cyan-500 px-3 py-1.5 text-xs font-medium text-slate-950"
@@ -142,10 +142,10 @@ export default function SessionLogger() {
 
         <div className="space-y-4">
           {entries.map((entry, idx) => (
-            <div key={idx} className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-3">
+            <div key={idx} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
               <div className="mb-3 flex items-start justify-between">
-                <span className="font-medium">{entry.exerciseName}</span>
-                <button onClick={() => removeEntry(idx)} className="text-xs text-red-400">
+                <span className="font-medium text-slate-900 dark:text-slate-100">{entry.exerciseName}</span>
+                <button onClick={() => removeEntry(idx)} className="text-xs text-red-600 dark:text-red-400">
                   remover
                 </button>
               </div>
@@ -160,24 +160,24 @@ export default function SessionLogger() {
                   </div>
                   {entry.sets?.map((s, si) => (
                     <div key={si} className="grid grid-cols-[2rem_1fr_1fr_auto] items-center gap-2">
-                      <span className="text-sm text-slate-400">{si + 1}</span>
+                      <span className="text-sm text-slate-500 dark:text-slate-400">{si + 1}</span>
                       <input
                         type="number"
                         inputMode="numeric"
                         value={s.reps || ''}
                         onChange={(e) => updateSet(idx, si, { reps: Number(e.target.value) || 0 })}
-                        className="rounded-lg border border-slate-800 bg-slate-950 px-2 py-2 text-center focus:border-cyan-500 focus:outline-none"
+                        className="rounded-lg border border-slate-200 bg-white px-2 py-2 text-center text-slate-900 focus:border-cyan-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
                       />
                       <input
                         type="number"
                         inputMode="decimal"
                         value={s.weight || ''}
                         onChange={(e) => updateSet(idx, si, { weight: Number(e.target.value) || 0 })}
-                        className="rounded-lg border border-slate-800 bg-slate-950 px-2 py-2 text-center focus:border-cyan-500 focus:outline-none"
+                        className="rounded-lg border border-slate-200 bg-white px-2 py-2 text-center text-slate-900 focus:border-cyan-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
                       />
                       <button
                         onClick={() => removeSet(idx, si)}
-                        className="text-slate-600"
+                        className="text-slate-400 dark:text-slate-600"
                         aria-label="Remover série"
                       >
                         ✕
@@ -186,7 +186,7 @@ export default function SessionLogger() {
                   ))}
                   <button
                     onClick={() => addSet(idx)}
-                    className="mt-1 w-full rounded-lg border border-dashed border-slate-700 py-2 text-xs text-slate-400"
+                    className="mt-1 w-full rounded-lg border border-dashed border-slate-300 py-2 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400"
                   >
                     + Adicionar série
                   </button>
@@ -200,7 +200,7 @@ export default function SessionLogger() {
                       inputMode="numeric"
                       value={entry.cardio?.durationMin || ''}
                       onChange={(e) => updateCardio(idx, { durationMin: Number(e.target.value) || 0 })}
-                      className="mt-1 w-full rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-slate-100 focus:border-cyan-500 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-900 focus:border-cyan-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
                     />
                   </label>
                   <label className="flex-1 text-xs text-slate-500">
@@ -212,7 +212,7 @@ export default function SessionLogger() {
                       onChange={(e) =>
                         updateCardio(idx, { distanceKm: Number(e.target.value) || undefined })
                       }
-                      className="mt-1 w-full rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-slate-100 focus:border-cyan-500 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-900 focus:border-cyan-500 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
                     />
                   </label>
                 </div>
@@ -220,7 +220,7 @@ export default function SessionLogger() {
             </div>
           ))}
           {entries.length === 0 && (
-            <p className="rounded-xl border border-dashed border-slate-800 px-4 py-10 text-center text-sm text-slate-500">
+            <p className="rounded-xl border border-dashed border-slate-200 px-4 py-10 text-center text-sm text-slate-500 dark:border-slate-800">
               Nenhum exercício adicionado. Toque em "+ Adicionar".
             </p>
           )}
@@ -231,7 +231,7 @@ export default function SessionLogger() {
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           rows={2}
-          className="mb-5 w-full rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 text-sm placeholder:text-slate-600 focus:border-cyan-500 focus:outline-none"
+          className="mb-5 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-cyan-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-600"
           placeholder="Como se sentiu, recordes, etc."
         />
 
