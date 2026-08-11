@@ -1,11 +1,18 @@
 import { useEffect, useRef } from 'react'
 import { buildDayRange, startOfDay } from '../lib/stats'
+import { CARD, SECTION_TITLE } from '../lib/ui'
 
 const DAYS = 84 // 12 weeks
-const DAY_W = 12
-const PAD_X = 14
-const BASELINE_Y = 42
-const HEIGHT = 78
+const DAY_W = 30
+const PAD_X = 16
+const MONTH_Y = 12
+const WEEKDAY_Y = 32
+const BASELINE_Y = 58
+const DATE_Y = 84
+const HEIGHT = 96
+
+/** Sunday-first initials, indexed by Date#getDay(). */
+const WEEKDAY_INITIALS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
 
 export default function TrainingTimeline({
   trainedDays,
@@ -19,7 +26,7 @@ export default function TrainingTimeline({
   const today = startOfDay(Date.now())
   const width = days.length * DAY_W + PAD_X * 2
 
-  // The most recent days matter most, so open the strip scrolled to today.
+  // Recent days matter most, so the strip opens scrolled to today.
   useEffect(() => {
     const el = scroller.current
     if (el) el.scrollLeft = el.scrollWidth
@@ -27,45 +34,82 @@ export default function TrainingTimeline({
 
   const x = (index: number) => PAD_X + index * DAY_W + DAY_W / 2
 
-  const monthTicks = days
-    .map((day, i) => ({ day, i }))
-    .filter(({ day, i }) => i === 0 || new Date(day).getDate() === 1)
-
   return (
-    <div className="rounded-2xl border border-slate-200 bg-slate-50 py-4 dark:border-slate-800 dark:bg-slate-900">
-      <div className="mb-2 flex items-baseline justify-between px-4">
-        <h2 className="text-sm font-semibold text-slate-700 dark:text-slate-300">
-          Linha cronológica
-        </h2>
-        <span className="text-[11px] text-slate-500">últimas 12 semanas</span>
+    <div className={`${CARD} py-4`}>
+      <div className="mb-1 flex items-baseline justify-between px-4">
+        <h2 className={SECTION_TITLE}>Linha cronológica</h2>
+        <span className="text-[11px] text-slate-500 dark:text-slate-400">últimas 12 semanas</span>
       </div>
 
       <div ref={scroller} className="overflow-x-auto">
-        <svg width={width} height={HEIGHT} role="img" aria-label="Dias treinados nas últimas 12 semanas">
-          {/* month separators, drawn under the axis */}
-          {monthTicks.map(({ day, i }) => (
-            <g key={`m${day}`}>
-              {i > 0 && (
-                <line
-                  x1={x(i) - DAY_W / 2}
-                  x2={x(i) - DAY_W / 2}
-                  y1={16}
-                  y2={BASELINE_Y + 14}
-                  className="stroke-slate-200 dark:stroke-slate-800"
-                  strokeWidth={1}
-                />
-              )}
+        <svg
+          width={width}
+          height={HEIGHT}
+          role="img"
+          aria-label="Dias treinados nas últimas 12 semanas"
+        >
+          {/* month name at each month boundary */}
+          {days.map((day, i) => {
+            const date = new Date(day)
+            if (i !== 0 && date.getDate() !== 1) return null
+            return (
+              <g key={`m${day}`}>
+                {i > 0 && (
+                  <line
+                    x1={x(i) - DAY_W / 2}
+                    x2={x(i) - DAY_W / 2}
+                    y1={MONTH_Y + 4}
+                    y2={DATE_Y - 8}
+                    className="stroke-slate-200 dark:stroke-slate-700"
+                    strokeWidth={1}
+                  />
+                )}
+                <text
+                  x={x(i) - DAY_W / 2 + 5}
+                  y={MONTH_Y}
+                  className="fill-slate-400 text-[10px] font-semibold tracking-wide uppercase dark:fill-slate-500"
+                >
+                  {date.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}
+                </text>
+              </g>
+            )
+          })}
+
+          {/* today's column, highlighted behind everything else */}
+          {days.map((day, i) =>
+            day === today ? (
+              <rect
+                key="today-bg"
+                x={x(i) - DAY_W / 2 + 2}
+                y={WEEKDAY_Y - 13}
+                width={DAY_W - 4}
+                height={DATE_Y - WEEKDAY_Y + 18}
+                rx={8}
+                className="fill-blue-50 dark:fill-blue-500/10"
+              />
+            ) : null,
+          )}
+
+          {/* weekday initial above each day */}
+          {days.map((day, i) => {
+            const weekday = new Date(day).getDay()
+            const isWeekend = weekday === 0 || weekday === 6
+            return (
               <text
-                x={x(i) - DAY_W / 2 + 4}
-                y={12}
-                className="fill-slate-400 text-[10px] dark:fill-slate-500"
+                key={`w${day}`}
+                x={x(i)}
+                y={WEEKDAY_Y}
+                textAnchor="middle"
+                className={`text-[11px] font-semibold ${
+                  isWeekend
+                    ? 'fill-slate-300 dark:fill-slate-600'
+                    : 'fill-slate-400 dark:fill-slate-500'
+                }`}
               >
-                {new Date(day)
-                  .toLocaleDateString('pt-BR', { month: 'short' })
-                  .replace('.', '')}
+                {WEEKDAY_INITIALS[weekday]}
               </text>
-            </g>
-          ))}
+            )
+          })}
 
           {/* the continuous chronological axis */}
           <line
@@ -73,7 +117,7 @@ export default function TrainingTimeline({
             x2={width - PAD_X}
             y1={BASELINE_Y}
             y2={BASELINE_Y}
-            className="stroke-slate-300 dark:stroke-slate-700"
+            className="stroke-slate-200 dark:stroke-slate-700"
             strokeWidth={2}
             strokeLinecap="round"
           />
@@ -82,69 +126,88 @@ export default function TrainingTimeline({
             const count = workoutsByDay.get(day) ?? 0
             const trained = trainedDays.has(day)
             const isToday = day === today
-            if (!trained) {
-              return (
-                <circle
-                  key={day}
-                  cx={x(i)}
-                  cy={BASELINE_Y}
-                  r={isToday ? 3 : 1.5}
-                  className={
-                    isToday
-                      ? 'fill-slate-50 stroke-cyan-500 dark:fill-slate-900'
-                      : 'fill-slate-300 dark:fill-slate-700'
-                  }
-                  strokeWidth={isToday ? 2 : 0}
-                >
-                  <title>{`${new Date(day).toLocaleDateString('pt-BR')} — sem treino`}</title>
-                </circle>
-              )
-            }
-            const r = count > 1 ? 6 : 5
+
             return (
               <g key={day}>
-                <circle cx={x(i)} cy={BASELINE_Y} r={r + 3} className="fill-cyan-500/15" />
-                <circle
-                  cx={x(i)}
-                  cy={BASELINE_Y}
-                  r={r}
-                  className={`fill-cyan-500 ${isToday ? 'stroke-cyan-300' : ''}`}
-                  strokeWidth={isToday ? 3 : 0}
-                >
-                  <title>
-                    {`${new Date(day).toLocaleDateString('pt-BR')} — ${count} ${
-                      count === 1 ? 'treino' : 'treinos'
-                    }`}
-                  </title>
-                </circle>
-                {count > 1 && (
-                  <text
-                    x={x(i)}
-                    y={BASELINE_Y + 3.5}
-                    textAnchor="middle"
-                    className="fill-slate-950 text-[9px] font-bold"
-                  >
-                    {count}
-                  </text>
+                {trained ? (
+                  <>
+                    <circle
+                      cx={x(i)}
+                      cy={BASELINE_Y}
+                      r={11}
+                      className="fill-emerald-500/15"
+                    />
+                    <circle
+                      cx={x(i)}
+                      cy={BASELINE_Y}
+                      r={8}
+                      className="fill-emerald-500"
+                    />
+                    {count > 1 && (
+                      <text
+                        x={x(i)}
+                        y={BASELINE_Y + 4}
+                        textAnchor="middle"
+                        className="fill-white text-[10px] font-bold"
+                      >
+                        {count}
+                      </text>
+                    )}
+                  </>
+                ) : (
+                  <circle
+                    cx={x(i)}
+                    cy={BASELINE_Y}
+                    r={isToday ? 5 : 3}
+                    className={
+                      isToday
+                        ? 'fill-white stroke-blue-500 dark:fill-slate-900'
+                        : 'fill-slate-300 dark:fill-slate-700'
+                    }
+                    strokeWidth={isToday ? 2 : 0}
+                  />
                 )}
+                <title>
+                  {`${new Date(day).toLocaleDateString('pt-BR')} — ${
+                    trained ? `${count} ${count === 1 ? 'treino' : 'treinos'}` : 'sem treino'
+                  }`}
+                </title>
+
+                {/* day of month below */}
+                <text
+                  x={x(i)}
+                  y={DATE_Y}
+                  textAnchor="middle"
+                  className={`text-[11px] tabular-nums ${
+                    isToday
+                      ? 'fill-blue-600 font-bold dark:fill-blue-400'
+                      : trained
+                        ? 'fill-slate-700 font-semibold dark:fill-slate-200'
+                        : 'fill-slate-400 dark:fill-slate-500'
+                  }`}
+                >
+                  {new Date(day).getDate()}
+                </text>
               </g>
             )
           })}
-
-          <text
-            x={width - PAD_X}
-            y={BASELINE_Y + 24}
-            textAnchor="end"
-            className="fill-slate-400 text-[10px] dark:fill-slate-500"
-          >
-            hoje
-          </text>
         </svg>
       </div>
 
-      <p className="mt-1 px-4 text-[11px] text-slate-500">
-        Cada ponto cheio é um dia treinado. Arraste para o lado para ver semanas anteriores.
-      </p>
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 px-4 text-[11px] text-slate-500 dark:text-slate-400">
+        <span className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+          dia treinado
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
+          sem treino
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full border-2 border-blue-500" />
+          hoje
+        </span>
+      </div>
     </div>
   )
 }

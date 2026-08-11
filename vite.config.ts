@@ -15,7 +15,7 @@ export default defineConfig({
         name: 'Meus Treinos',
         short_name: 'Treinos',
         description: 'Registre seus treinos e acompanhe sua evolução na academia',
-        theme_color: '#0f172a',
+        theme_color: '#2563eb',
         background_color: '#0f172a',
         display: 'standalone',
         orientation: 'portrait',

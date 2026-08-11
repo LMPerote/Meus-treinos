@@ -30,6 +30,9 @@ export interface WorkoutStats {
   bestWeekStreak: number
   thisWeek: number
   thisMonth: number
+  /** Rolling 30-day window — what "no último mês" means to a person. */
+  last30Days: number
+  firstWorkout?: number
   trainedDays: Set<number>
   /** How many sessions were logged on each trained day. */
   workoutsByDay: Map<number, number>
@@ -67,9 +70,11 @@ export function computeStats(sessions: WorkoutSession[]): WorkoutStats {
     bestWeekStreak: computeBestWeekStreak(trainedWeeks),
     thisWeek: sessions.filter((s) => s.date >= thisWeekStart).length,
     thisMonth: sessions.filter((s) => s.date >= thisMonthStart).length,
+    last30Days: sessions.filter((s) => s.date >= today - 29 * DAY_MS).length,
     trainedDays,
     workoutsByDay,
     lastWorkout: sessions.length > 0 ? Math.max(...sessions.map((s) => s.date)) : undefined,
+    firstWorkout: sessions.length > 0 ? Math.min(...sessions.map((s) => s.date)) : undefined,
   }
 }
 

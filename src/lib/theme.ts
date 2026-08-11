@@ -1,7 +1,7 @@
 export type Theme = 'light' | 'dark'
 
 const THEME_COLOR: Record<Theme, string> = {
-  light: '#ffffff',
+  light: '#f6f8fb',
   dark: '#0b1120',
 }
 

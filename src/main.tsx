@@ -10,6 +10,7 @@ import WorkoutEditor from './pages/WorkoutEditor.tsx'
 import SessionLogger from './pages/SessionLogger.tsx'
 import History from './pages/History.tsx'
 import SessionDetail from './pages/SessionDetail.tsx'
+import Account from './pages/Account.tsx'
 import { registerSW } from 'virtual:pwa-register'
 
 registerSW({ immediate: true })
@@ -28,6 +29,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/sessao/livre" element={<SessionLogger />} />
           <Route path="/historico" element={<History />} />
           <Route path="/historico/:id" element={<SessionDetail />} />
+          <Route path="/conta" element={<Account />} />
         </Route>
       </Routes>
     </HashRouter>

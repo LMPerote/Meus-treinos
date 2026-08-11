@@ -2,13 +2,13 @@ import { useMemo, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db'
 import { EQUIPMENT_LABELS, type Equipment } from '../data/types'
-import type { Exercise } from '../data/types'
+import type { Exercise, MuscleGroup } from '../data/types'
 import {
   ALL_MUSCLE_OPTIONS,
   FILTER_LABELS,
   matchesMuscleFilter,
 } from '../data/muscleGroups'
-import type { MuscleGroup } from '../data/types'
+import { CARD, INPUT, TONE } from '../lib/ui'
 
 export default function ExercisePickerSheet({
   onClose,
@@ -33,14 +33,18 @@ export default function ExercisePickerSheet({
   }, [exercises, query, equipment, muscle])
 
   return (
-    <div className="fixed inset-0 z-30 flex flex-col bg-white dark:bg-slate-950">
+    <div className="fixed inset-0 z-30 flex flex-col bg-slate-50 dark:bg-slate-950">
       <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] dark:border-slate-800">
-        <button onClick={onClose} className="text-slate-500 dark:text-slate-400" aria-label="Fechar">
+        <button
+          onClick={onClose}
+          className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 active:bg-slate-200 dark:text-slate-400 dark:active:bg-slate-800"
+          aria-label="Fechar"
+        >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-6 w-6">
             <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
-        <h2 className="font-semibold text-slate-900 dark:text-slate-100">Escolher exercício</h2>
+        <h2 className="font-bold text-slate-900 dark:text-slate-50">Escolher exercício</h2>
       </div>
       <div className="px-4 py-3">
         <input
@@ -48,7 +52,7 @@ export default function ExercisePickerSheet({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Buscar..."
-          className="mb-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-cyan-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-600"
+          className={`${INPUT} mb-3`}
         />
         <div className="mb-2 flex gap-2 overflow-x-auto pb-1">
           <Chip active={equipment === 'todos'} onClick={() => setEquipment('todos')}>
@@ -76,15 +80,25 @@ export default function ExercisePickerSheet({
           <li key={e.id}>
             <button
               onClick={() => onPick(e)}
-              className="mb-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-left active:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:active:bg-slate-800"
+              className={`${CARD} mb-2 w-full px-4 py-3 text-left active:bg-slate-50 dark:active:bg-slate-800`}
             >
-              <div className="font-medium text-slate-900 dark:text-slate-100">{e.name}</div>
-              <div className="text-xs text-slate-500">{EQUIPMENT_LABELS[e.equipment]}</div>
+              <div className="font-medium text-slate-900 dark:text-slate-50">{e.name}</div>
+              <div className="mt-1 flex flex-wrap gap-1.5">
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                    e.kind === 'cardio' ? TONE.red.chip : TONE.blue.chip
+                  }`}
+                >
+                  {EQUIPMENT_LABELS[e.equipment]}
+                </span>
+              </div>
             </button>
           </li>
         ))}
         {filtered.length === 0 && (
-          <p className="py-10 text-center text-sm text-slate-500">Nenhum exercício encontrado.</p>
+          <p className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            Nenhum exercício encontrado.
+          </p>
         )}
       </ul>
     </div>
@@ -103,10 +117,10 @@ function Chip({
   return (
     <button
       onClick={onClick}
-      className={`shrink-0 rounded-full border px-3 py-1.5 text-xs whitespace-nowrap ${
+      className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
         active
-          ? 'border-cyan-500 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400'
-          : 'border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400'
+          ? TONE.blue.chipActive
+          : 'border-slate-200 bg-white text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400'
       }`}
     >
       {children}
