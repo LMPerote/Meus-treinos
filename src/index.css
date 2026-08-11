@@ -1,7 +1,19 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --page-bg: #f6f8fb;
+  --page-fg: #0f172a;
+}
+
+.dark {
+  --page-bg: #0b1120;
+  --page-fg: #e2e8f0;
 }
 
 html,
@@ -11,8 +23,8 @@ body,
 }
 
 body {
-  background-color: #0b1120;
-  color: #e2e8f0;
+  background-color: var(--page-bg);
+  color: var(--page-fg);
   overscroll-behavior-y: none;
   -webkit-tap-highlight-color: transparent;
 }

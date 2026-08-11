@@ -5,6 +5,7 @@ import { db, uid, type WorkoutTemplateItem } from '../db'
 import Header from '../components/Header'
 import ExercisePickerSheet from '../components/ExercisePickerSheet'
 import type { Exercise } from '../data/types'
+import { CARD, INPUT, LABEL, SECTION_TITLE, TONE } from '../lib/ui'
 
 export default function WorkoutEditor() {
   const { id } = useParams()
@@ -74,19 +75,22 @@ export default function WorkoutEditor() {
     <div>
       <Header title={isEdit ? 'Editar treino' : 'Novo treino'} back />
       <div className="px-4 py-4">
-        <label className="mb-1 block text-xs text-slate-500">Nome do treino</label>
+        <label className={LABEL} htmlFor="tpl-name">
+          Nome do treino
+        </label>
         <input
+          id="tpl-name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Ex: Treino A - Peito e Tríceps"
-          className="mb-5 w-full rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 text-sm placeholder:text-slate-600 focus:border-cyan-500 focus:outline-none"
+          className={`${INPUT} mb-5`}
         />
 
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-slate-300">Exercícios ({items.length})</h2>
+          <h2 className={SECTION_TITLE}>Exercícios ({items.length})</h2>
           <button
             onClick={() => setPickerOpen(true)}
-            className="rounded-full bg-cyan-500 px-3 py-1.5 text-xs font-medium text-slate-950"
+            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${TONE.blue.solid}`}
           >
             + Adicionar
           </button>
@@ -94,38 +98,43 @@ export default function WorkoutEditor() {
 
         <ul className="mb-6 space-y-2">
           {items.map((it, idx) => (
-            <li key={idx} className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-3">
+            <li key={idx} className={`${CARD} px-4 py-3`}>
               <div className="mb-2 flex items-start justify-between gap-2">
-                <span className="font-medium">{exerciseMap.get(it.exerciseId) ?? '...'}</span>
-                <button onClick={() => removeItem(idx)} className="text-xs text-red-400">
+                <span className="font-medium text-slate-900 dark:text-slate-50">
+                  {exerciseMap.get(it.exerciseId) ?? '...'}
+                </span>
+                <button
+                  onClick={() => removeItem(idx)}
+                  className={`shrink-0 text-xs font-medium ${TONE.red.text}`}
+                >
                   remover
                 </button>
               </div>
               <div className="flex gap-3">
-                <label className="flex-1 text-xs text-slate-500">
+                <label className="flex-1 text-xs font-medium text-slate-500 dark:text-slate-400">
                   Séries
                   <input
                     type="number"
                     min={1}
                     value={it.targetSets}
                     onChange={(e) => updateItem(idx, { targetSets: Number(e.target.value) || 1 })}
-                    className="mt-1 w-full rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-slate-100 focus:border-cyan-500 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-900 focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </label>
-                <label className="flex-1 text-xs text-slate-500">
+                <label className="flex-1 text-xs font-medium text-slate-500 dark:text-slate-400">
                   Repetições
                   <input
                     value={it.targetReps}
                     onChange={(e) => updateItem(idx, { targetReps: e.target.value })}
                     placeholder="8-12"
-                    className="mt-1 w-full rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-slate-100 focus:border-cyan-500 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-900 focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </label>
               </div>
             </li>
           ))}
           {items.length === 0 && (
-            <p className="rounded-xl border border-dashed border-slate-800 px-4 py-8 text-center text-sm text-slate-500">
+            <p className="rounded-2xl border border-dashed border-slate-300 px-4 py-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
               Nenhum exercício adicionado ainda.
             </p>
           )}
@@ -133,7 +142,7 @@ export default function WorkoutEditor() {
 
         <button
           onClick={save}
-          className="w-full rounded-xl bg-cyan-500 py-3 font-semibold text-slate-950 active:scale-[0.98]"
+          className={`w-full rounded-xl py-3 font-semibold transition-transform active:scale-[0.98] ${TONE.blue.solid}`}
         >
           Salvar treino
         </button>

@@ -21,6 +21,7 @@ export type MuscleGroup =
   | 'trapezio'
   | 'quadriceps'
   | 'posterior-coxa'
+  | 'adutores'
   | 'gluteos'
   | 'panturrilha'
   | 'abdomen'
@@ -61,7 +62,8 @@ export const MUSCLE_GROUP_LABELS: Record<MuscleGroup, string> = {
   antebraco: 'Antebraço',
   trapezio: 'Trapézio',
   quadriceps: 'Quadríceps',
-  'posterior-coxa': 'Posterior de coxa',
+  'posterior-coxa': 'Isquiotibiais',
+  adutores: 'Adutores',
   gluteos: 'Glúteos',
   panturrilha: 'Panturrilha',
   abdomen: 'Abdômen',
