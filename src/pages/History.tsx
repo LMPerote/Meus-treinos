@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import { db, type WorkoutSession } from '../db'
 import Header from '../components/Header'
-import TrainingGrid from '../components/TrainingGrid'
+import TrainingTimeline from '../components/TrainingTimeline'
 import { computeStats, relativeDayLabel, restLabel } from '../lib/stats'
 
 export default function History() {
@@ -35,7 +35,10 @@ export default function History() {
               <StatTile label="Total" value={stats.total} />
             </div>
 
-            <TrainingGrid trainedDays={stats.trainedDays} />
+            <TrainingTimeline
+              trainedDays={stats.trainedDays}
+              workoutsByDay={stats.workoutsByDay}
+            />
 
             <Timeline sessions={sessions} />
           </>

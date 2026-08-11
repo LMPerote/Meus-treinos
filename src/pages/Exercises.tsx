@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db'
 import Header from '../components/Header'
 import { EQUIPMENT_LABELS, type Equipment } from '../data/types'
-import type { Exercise } from '../data/types'
+import type { Exercise, MuscleGroup } from '../data/types'
 import {
   CARDIO_OPTION,
   FILTER_LABELS,
@@ -11,7 +11,6 @@ import {
   OUTROS_GRUPOS,
   REGIAO_INFERIOR,
   REGIAO_SUPERIOR,
-  type MuscleFilter,
   type MuscleGroupOption,
 } from '../data/muscleGroups'
 
@@ -20,12 +19,12 @@ const EQUIPMENT_OPTIONS = Object.keys(EQUIPMENT_LABELS) as Equipment[]
 export default function Exercises() {
   const [query, setQuery] = useState('')
   const [equipment, setEquipment] = useState<Equipment | 'todos'>('todos')
-  const [muscle, setMuscle] = useState<MuscleFilter | null>(null)
+  const [muscle, setMuscle] = useState<MuscleGroup | null>(null)
 
   const exercises = useLiveQuery(() => db.exercises.toArray(), [])
 
   const countFor = useMemo(() => {
-    return (filter: MuscleFilter) => (exercises ?? []).filter((e) => matchesMuscleFilter(e, filter)).length
+    return (group: MuscleGroup) => (exercises ?? []).filter((e) => matchesMuscleFilter(e, group)).length
   }, [exercises])
 
   const filtered = useMemo(() => {
@@ -122,8 +121,8 @@ function MuscleGroupSection({
 }: {
   title: string
   options: MuscleGroupOption[]
-  countFor: (filter: MuscleFilter) => number
-  onSelect: (filter: MuscleFilter) => void
+  countFor: (group: MuscleGroup) => number
+  onSelect: (group: MuscleGroup) => void
 }) {
   return (
     <section>

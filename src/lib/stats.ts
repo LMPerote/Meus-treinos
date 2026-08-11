@@ -31,11 +31,18 @@ export interface WorkoutStats {
   thisWeek: number
   thisMonth: number
   trainedDays: Set<number>
+  /** How many sessions were logged on each trained day. */
+  workoutsByDay: Map<number, number>
   lastWorkout?: number
 }
 
 export function computeStats(sessions: WorkoutSession[]): WorkoutStats {
   const trainedDays = new Set(sessions.map((s) => startOfDay(s.date)))
+  const workoutsByDay = new Map<number, number>()
+  for (const s of sessions) {
+    const day = startOfDay(s.date)
+    workoutsByDay.set(day, (workoutsByDay.get(day) ?? 0) + 1)
+  }
   const trainedWeeks = new Set(sessions.map((s) => startOfWeek(s.date)))
   const today = startOfDay(Date.now())
   const thisWeekStart = startOfWeek(Date.now())
@@ -61,6 +68,7 @@ export function computeStats(sessions: WorkoutSession[]): WorkoutStats {
     thisWeek: sessions.filter((s) => s.date >= thisWeekStart).length,
     thisMonth: sessions.filter((s) => s.date >= thisMonthStart).length,
     trainedDays,
+    workoutsByDay,
     lastWorkout: sessions.length > 0 ? Math.max(...sessions.map((s) => s.date)) : undefined,
   }
 }
@@ -102,21 +110,16 @@ function nextWeek(weekStart: number): number {
 }
 
 /** Rows of 7 days (Mon–Sun), oldest week first, ending on the week containing today. */
-export function buildDayGrid(weeks: number): number[][] {
-  const thisWeekStart = startOfWeek(Date.now())
-  const rows: number[][] = []
-  for (let w = weeks - 1; w >= 0; w--) {
-    const weekStart = new Date(thisWeekStart)
-    weekStart.setDate(weekStart.getDate() - w * 7)
-    const row: number[] = []
-    for (let d = 0; d < 7; d++) {
-      const day = new Date(weekStart)
-      day.setDate(day.getDate() + d)
-      row.push(startOfDay(day))
-    }
-    rows.push(row)
+/** An unbroken run of days ending today, oldest first. */
+export function buildDayRange(days: number): number[] {
+  const today = startOfDay(Date.now())
+  const range: number[] = []
+  for (let i = days - 1; i >= 0; i--) {
+    const day = new Date(today)
+    day.setDate(day.getDate() - i)
+    range.push(startOfDay(day))
   }
-  return rows
+  return range
 }
 
 /** "há 3 dias", "ontem", "hoje" */

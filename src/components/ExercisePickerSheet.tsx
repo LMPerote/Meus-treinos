@@ -7,8 +7,8 @@ import {
   ALL_MUSCLE_OPTIONS,
   FILTER_LABELS,
   matchesMuscleFilter,
-  type MuscleFilter,
 } from '../data/muscleGroups'
+import type { MuscleGroup } from '../data/types'
 
 export default function ExercisePickerSheet({
   onClose,
@@ -19,7 +19,7 @@ export default function ExercisePickerSheet({
 }) {
   const [query, setQuery] = useState('')
   const [equipment, setEquipment] = useState<Equipment | 'todos'>('todos')
-  const [muscle, setMuscle] = useState<MuscleFilter | 'todos'>('todos')
+  const [muscle, setMuscle] = useState<MuscleGroup | 'todos'>('todos')
   const exercises = useLiveQuery(() => db.exercises.toArray(), [])
 
   const filtered = useMemo(() => {
